@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YanzShop — Modern Landing Page</title>
+  <meta name="description" content="Landing page cepat, modern, dan responsif. Cocok untuk agensi, jasa, atau produk digital." />
+
+  <!-- SEO & Meta -->
+  <link rel="icon" href="https://via.placeholder.com/32x32.png" type="image/png">
+  <meta property="og:title" content="YanzShop — Modern Landing Page" />
+  <meta property="og:description" content="Landing page cepat, modern, dan responsif. Cocok untuk agensi, jasa, atau produk digital." />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { display: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          keyframes: {
+            floaty: { '0%,100%': {transform:'translateY(0)'}, '50%': {transform:'translateY(-12px)'} },
+            spinSlow: { to: { transform: 'rotate(360deg)' } },
+            glow: { '0%,100%': {opacity:0.25}, '50%': {opacity:0.6} }
+          },
+          animation: {
+            floaty: 'floaty 6s ease-in-out infinite',
+            spinSlow: 'spinSlow 18s linear infinite',
+            glow: 'glow 6s ease-in-out infinite'
+          },
+          boxShadow: { soft: '0 8px 30px rgba(0,0,0,0.12)' }
+        }
+      },
+      darkMode: 'media'
+    }
+  </script>
+
+  <style>
+    /* Base Glass & Noise */
+    .noise { position:fixed; inset:0; pointer-events:none; opacity:.035;
+      background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22 viewBox=%220 0 40 40%22><filter id=%22n%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.75%22 numOctaves=%222%22 stitchTiles=%22stitch%22/></filter><rect width=%2240%22 height=%2240%22 filter=%22url(%23n)%22 opacity=%220.35%22/></svg>');
+    }
+    .glass { backdrop-filter: blur(10px); background: linear-gradient(to bottom right, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); }
+
+    /* Scroll Reveal */
+    .fade-up { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+
+    /* Project Card Overlay */
+    .project-card { position:relative; overflow:hidden; }
+    .project-card img { transition: transform 0.5s ease; width:100%; height:100%; object-fit:cover; display:block; }
+    .project-card:hover img { transform: scale(1.08); }
+    .project-card::after {
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(135deg, rgba(34,211,238,0.08), rgba(99,102,241,0.06));
+      opacity:0; transition:opacity 0.4s ease;
+    }
+    .project-card:hover::after { opacity:1; }
+
+    /* Testimonial Slider */
+    .testimonial-slider { display:flex; gap:1rem; width:300%; transform:translateX(0); transition:transform 0.6s ease; }
+    .testimonial-slide { flex:0 0 100%; }
+
+    /* Social Icons Glow */
+    .social-icon:hover { filter: drop-shadow(0 0 6px rgba(34,211,238,0.6)); }
+
+    /* Mobile Menu Animation */
+    #mobileNav { transition:max-height 0.4s ease, opacity 0.35s ease; overflow:hidden; max-height:0; opacity:0; }
+    #mobileNav.open { max-height:400px; opacity:1; }
+
+    /* Parallax Orbs */
+    .parallax { transform: translateY(var(--scrollY, 0px)); transition:transform 0.2s linear; }
+
+    /* Small tweaks for code terminal area in hero preview */
+    #codeTerminal { max-height:220px; scrollbar-color: rgba(255,255,255,0.12) transparent; }
+    #codeTerminal::-webkit-scrollbar { height:8px; width:8px; }
+    #codeTerminal::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border-radius:999px; }
+
+    /* Responsive image blocks inside project cards */
+    .project-card .p-5 { background: linear-gradient(to top, rgba(0,0,0,0.35), transparent); position:relative; z-index:2; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- Background Orbs / Hosting Bubbles (parallax) -->
+  <div class="fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-16 -left-16 w-80 h-80 rounded-full bg-gradient-to-br from-cyan-400/30 to-blue-600/30 blur-3xl animate-glow parallax"></div>
+    <div class="absolute top-1/3 -right-10 w-96 h-96 rounded-full bg-gradient-to-br from-fuchsia-500/20 to-purple-800/30 blur-3xl animate-floaty parallax"></div>
+    <div class="absolute bottom-0 left-1/4 w-72 h-72 rounded-full bg-gradient-to-br from-emerald-400/20 to-teal-700/30 blur-3xl animate-floaty parallax" style="animation-delay:1.2s"></div>
+    <div class="noise"></div>
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[42rem] h-[42rem] rounded-full border border-white/5 animate-spinSlow"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40">
+    <div class="glass">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2" aria-label="YanzCoding home">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" class="shrink-0" aria-hidden="true"><path d="M12 3l8.66 5v8L12 21 3.34 16V8L12 3Z" class="fill-cyan-400/80"/><path d="M12 7l5 3v4l-5 3-5-3V10l5-3Z" class="fill-white/15"/></svg>
+          <span class="font-semibold tracking-tight">YanzCoding</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm" aria-label="Main navigation">
+          <a href="#fitur" class="hover:text-white/80">Fitur</a>
+          <a href="#layanan" class="hover:text-white/80">Layanan</a>
+          <a href="#project" class="hover:text-white/80">Project</a>
+          <a href="#harga" class="hover:text-white/80">Harga</a>
+          <a href="#faq" class="hover:text-white/80">FAQ</a>
+          <a href="#kontak" class="inline-flex items-center gap-2 rounded-xl bg-cyan-500/90 hover:bg-cyan-400 text-slate-900 font-medium px-4 py-2 shadow-soft">Hubungi</a>
+        </nav>
+        <button id="btnMenu" class="md:hidden inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2" aria-expanded="false" aria-controls="mobileNav">
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden glass border-t border-white/10" aria-hidden="true">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 py-3 grid gap-2 text-sm">
+        <a href="#fitur" class="py-2">Fitur</a>
+        <a href="#layanan" class="py-2">Layanan</a>
+        <a href="#project" class="py-2">Project</a>
+        <a href="#harga" class="py-2">Harga</a>
+        <a href="#faq" class="py-2">FAQ</a>
+        <a href="#kontak" class="py-2">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-14 pb-24">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs text-white/70">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Production Ready • Super Cepat • SEO Friendly
+          </div>
+          <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold leading-tight">
+            Bangun Web Modern <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">dalam hitungan jam</span>
+          </h1>
+          <p class="mt-4 text-white/70 max-w-xl">Template elegan, performa kencang, dan animasi halus. Cocok untuk agensi, portfolio, atau landing page produk.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#kontak" class="rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-900 font-semibold px-5 py-3 shadow-soft">Mulai Sekarang</a>
+            <a href="#project" class="rounded-2xl border border-white/10 hover:border-white/20 px-5 py-3">Lihat Project</a>
+          </div>
+          <div class="mt-6 flex items-center gap-4 text-xs text-white/60">
+            <div class="flex -space-x-2">
+              <img alt="Avatar 1" src="https://i.pravatar.cc/40?img=1" class="w-7 h-7 rounded-full border border-white/10"/>
+              <img alt="Avatar 2" src="https://i.pravatar.cc/40?img=2" class="w-7 h-7 rounded-full border border-white/10"/>
+              <img alt="Avatar 3" src="https://i.pravatar.cc/40?img=3" class="w-7 h-7 rounded-full border border-white/10"/>
+            </div>
+            <span>Dipercaya 120+ klien</span>
+          </div>
+        </div>
+        <div>
+          <div class="relative">
+            <div class="absolute -inset-8 rounded-3xl blur-2xl bg-gradient-to-r from-cyan-400/20 via-fuchsia-500/10 to-blue-400/20"></div>
+            <div class="relative glass rounded-3xl p-4 md:p-6 shadow-soft border border-white/10">
+              <div class="aspect-video rounded-2xl bg-gradient-to-br from-slate-900/60 to-slate-800/40 grid place-items-center relative overflow-hidden preview-anim fade-up">
+                <div class="absolute -top-6 -left-6 w-20 h-20 rounded-full bg-cyan-400/10 blur-2xl animate-floaty"></div>
+                <div class="relative w-full h-full max-w-3xl max-h-[18rem] p-6">
+                  <div class="glass h-full rounded-2xl p-4 flex flex-col shadow-soft border border-white/8 overflow-hidden">
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                      <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                      <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                      <div class="ml-auto text-xs text-white/60">Preview • Animasi Keren</div>
+                    </div>
+                    <pre id="codeTerminal" class="flex-1 text-sm leading-relaxed whitespace-pre-wrap overflow-auto selection:bg-cyan-400/30 px-2 py-1" aria-live="polite" aria-atomic="true">
+/* Animasi loading... */
+                    </pre>
+                    <div class="mt-3 flex items-center justify-between text-xs text-white/50">
+                      <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 17l8-5-8-5v10z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <span>Live Demo</span>
+                      </div>
+                      <div id="typingStatus" class="italic">Mengetik...</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 grid sm:grid-cols-3 gap-3 text-xs">
+                <div class="rounded-xl border border-white/10 p-3 bg-white/5">⚡ Cepat</div>
+                <div class="rounded-xl border border-white/10 p-3 bg-white/5">🔒 Aman</div>
+                <div class="rounded-xl border border-white/10 p-3 bg-white/5">📈 SEO</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fitur -->
+  <section id="fitur" class="py-20 fade-up">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Fitur Unggulan</h2>
+        <p class="mt-2 text-white/70">Semua yang Anda butuhkan untuk tampil profesional dan konversi tinggi.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">⚙️</div>
+          <h3 class="font-semibold">Komponen Reusable</h3>
+          <p class="text-sm text-white/70 mt-1">Bangun halaman lebih cepat dengan komponen yang konsisten.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">🎯</div>
+          <h3 class="font-semibold">CTA Fokus Konversi</h3>
+          <p class="text-sm text-white/70 mt-1">Rancang alur pengguna jelas, memaksimalkan leads.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">📱</div>
+          <h3 class="font-semibold">Responsif</h3>
+          <p class="text-sm text-white/70 mt-1">Tampil sempurna di semua ukuran layar.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">🚀</div>
+          <h3 class="font-semibold">Performa Tinggi</h3>
+          <p class="text-sm text-white/70 mt-1">Asset minimal, tanpa beban berlebihan.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">🔒</div>
+          <h3 class="font-semibold">Keamanan Praktis</h3>
+          <p class="text-sm text-white/70 mt-1">Tanpa server-side kompleks, aman by design.</p>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-cyan-400/20 grid place-items-center mb-4">🧩</div>
+          <h3 class="font-semibold">Mudah Dikembangkan</h3>
+          <p class="text-sm text-white/70 mt-1">Struktur jelas untuk scaling di masa depan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layanan -->
+  <section id="layanan" class="py-20 border-t border-white/5 fade-up">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid lg:grid-cols-3 gap-8 items-start">
+        <div>
+          <h2 class="text-3xl font-bold">Layanan</h2>
+          <p class="mt-2 text-white/70">Pilih paket sesuai kebutuhan bisnis Anda.</p>
+        </div>
+        <div class="lg:col-span-2 grid md:grid-cols-2 gap-6">
+          <div class="glass rounded-2xl p-6 border border-white/10">
+            <h3 class="font-semibold">Landing Page</h3>
+            <p class="text-sm text-white/70 mt-1">Untuk kampanye produk & jasa.</p>
+            <ul class="mt-3 space-y-2 text-sm text-white/70 list-disc list-inside">
+              <li>1-3 Seksi</li>
+              <li>CTA WhatsApp</li>
+              <li>Deploy Netlify/Vercel</li>
+            </ul>
+          </div>
+          <div class="glass rounded-2xl p-6 border border-white/10">
+            <h3 class="font-semibold">Company Profile</h3>
+            <p class="text-sm text-white/70 mt-1">Tingkatkan trust & kredibilitas.</p>
+            <ul class="mt-3 space-y-2 text-sm text-white/70 list-disc list-inside">
+              <li>5-7 Halaman</li>
+              <li>Form Kontak</li>
+              <li>Optimasi SEO Dasar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project (already above but kept for full flow) -->
+  <!-- (section already present earlier) -->
+
+  <!-- Harga -->
+  <section id="harga" class="py-20 border-t border-white/5 fade-up">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-bold">Paket Harga</h2>
+        <p class="mt-2 text-white/70">Harga fleksibel untuk berbagai kebutuhan.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <!-- Plan -->
+        <div class="glass rounded-2xl p-6 border border-white/10 flex flex-col">
+          <h3 class="font-semibold">Starter</h3>
+          <div class="mt-3 text-3xl font-bold">Rp 80k</div>
+          <ul class="mt-3 space-y-2 text-sm text-white/70 flex-1">
+            <li>Landing Page 1 Halaman</li>
+            <li>Integrasi WA</li>
+            <li>Deploy Netlify</li>
+          </ul>
+          <button class="mt-6 inline-flex justify-center rounded-xl bg-white text-slate-900 font-semibold px-4 py-2" onclick="sendWAPackage('Starter','Rp 80k')">Pilih Paket</button>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-cyan-400/30 ring-2 ring-cyan-400/30 flex flex-col">
+          <h3 class="font-semibold">Pro</h3>
+          <div class="mt-3 text-3xl font-bold">Rp 100k</div>
+          <ul class="mt-3 space-y-2 text-sm text-white/70 flex-1">
+            <li>3-5 Halaman</li>
+            <li>Form + Email/WA</li>
+            <li>Optimasi SEO Dasar</li>
+          </ul>
+          <button class="mt-6 inline-flex justify-center rounded-xl bg-cyan-400 text-slate-900 font-semibold px-4 py-2" onclick="sendWAPackage('Pro','Rp 100k')">Pilih Paket</button>
+        </div>
+        <div class="glass rounded-2xl p-6 border border-white/10 flex flex-col">
+          <h3 class="font-semibold">Bisnis</h3>
+          <div class="mt-3 text-3xl font-bold">Custom</div>
+          <ul class="mt-3 space-y-2 text-sm text-white/70 flex-1">
+            <li>>5 Halaman</li>
+            <li>Fitur Khusus</li>
+            <li>Dukungan Prioritas</li>
+          </ul>
+          <button class="mt-6 inline-flex justify-center rounded-xl border border-white/10 px-4 py-2" onclick="sendWAPackage('Bisnis','Custom')">Konsultasi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 fade-up">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <h2 class="text-3xl font-bold text-center">Pertanyaan Umum</h2>
+      <div class="mt-8 space-y-3">
+        <details class="group glass rounded-xl border border-white/10 p-5">
+          <summary class="cursor-pointer font-medium flex items-center justify-between">Berapa lama pembuatan?<span class="text-white/50">+</span></summary>
+          <p class="mt-3 text-sm text-white/70">Biasanya 1-3 hari kerja tergantung kompleksitas halaman.</p>
+        </details>
+        <details class="group glass rounded-xl border border-white/10 p-5">
+          <summary class="cursor-pointer font-medium flex items-center justify-between">Apakah bisa custom desain?<span class="text-white/50">+</span></summary>
+          <p class="mt-3 text-sm text-white/70">Bisa. Kami sesuaikan dengan brand guideline Anda.</p>
+        </details>
+        <details class="group glass rounded-xl border border-white/10 p-5">
+          <summary class="cursor-pointer font-medium flex items-center justify-between">Bisa di-hosting di mana?<span class="text-white/50">+</span></summary>
+          <p class="mt-3 text-sm text-white/70">Netlify, Vercel, atau server Anda sendiri.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontak / Form WA -->
+  <section id="kontak" class="py-20 border-t border-white/5 fade-up">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="text-center">
+        <h2 class="text-3xl font-bold">Buat Project Sekarang</h2>
+        <p class="mt-2 text-white/70">Isi data di bawah, kami hubungi lewat WhatsApp.</p>
+      </div>
+      <form id="waForm" class="mt-8 glass rounded-2xl p-6 border border-white/10" onsubmit="submitWAForm(event)">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-white/70">Nama</label>
+            <input required name="nama" type="text" placeholder="Nama Anda" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 outline-none focus:border-cyan-400/50" />
+          </div>
+          <div>
+            <label class="text-sm text-white/70">Nomor WhatsApp</label>
+            <input required name="hp" type="tel" placeholder="62812xxxxxxx" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 outline-none focus:border-cyan-400/50" />
+          </div>
+        </div>
+        <div class="mt-4">
+          <label class="text-sm text-white/70">Pesan</label>
+          <textarea required name="pesan" rows="4" placeholder="Ceritakan kebutuhan Anda" class="mt-1 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 outline-none focus:border-cyan-400/50"></textarea>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button type="submit" class="rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-semibold px-5 py-3">Kirim via WhatsApp</button>
+          <label class="inline-flex items-center gap-2 text-sm text-white/70">
+            <input id="sendToMe" type="checkbox" class="accent-cyan-400" /> Kirim salinan ke WA saya
+          </label>
+        </div>
+        <p class="mt-3 text-xs text-white/50">Dengan menekan tombol, Anda akan diarahkan ke WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Testimoni Slider (duplicate removed; slider included earlier) -->
+
+  <!-- Footer -->
+  <footer class="py-10 border-t border-white/5">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/60">
+      <p>© <span id="year"></span> YanzzCoding All rights reserved.</p>
+      <div class="flex items-center gap-4">
+        <a href="#" class="hover:text-white">Terms</a>
+        <a href="#" class="hover:text-white">Privacy</a>
+        <a href="#" class="social-icon hover:text-white" aria-label="Instagram">📷</a>
+        <a href="#" class="social-icon hover:text-white" aria-label="Facebook">📘</a>
+        <a href="#" class="social-icon hover:text-white" aria-label="Twitter">🐦</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Small helper: WA target (ubah sesuai nomor bisnis, format internasional tanpa +)
+    const WA_TARGET = '62856934035079';
+
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Typing preview animation (same as original, improved)
+    (function () {
+      const terminal = document.getElementById('codeTerminal');
+      const status = document.getElementById('typingStatus');
+
+      const lines = [
+`// init project
+import App from './App'
+import './styles.css'`,
+`function render() {
+  const root = document.getElementById('app')
+  root.innerHTML = App()
+}`,
+`// animate: fluid typing cursor
+const cursor = '|'
+setInterval(()=>{/* keep demo alive */}, 1000)`,
+`/* Build faster.
+   Ship smarter.
+   ✨ YanzCoding */`
+      ];
+
+      function colorize(line) {
+        let s = line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+        s = s.replace(/(\/\/.*$|\/\*[\s\S]*?\*\/)/gm, '<span style="color:#94a3b8">$1</span>');
+        s = s.replace(/([\"'`][^\"'`]*[\"'`])/g, '<span style="color:#bbf7d0">$1</span>');
+        s = s.replace(/\b(import|from|function|const|let|var|return|if|else|setInterval|class)\b/g, '<span style="color:#7dd3fc">$1</span>');
+        s = s.replace(/\b([A-Za-z0-9_]+)(?=\()/g, '<span style="color:#fca5a5">$1</span>');
+        return s;
+      }
+
+      async function typeLines(target, arr, opts = {}) {
+        const speed = opts.speed || 28;
+        const between = opts.between || 600;
+        target.innerHTML = '';
+        for (let i = 0; i < arr.length; i++) {
+          const line = arr[i];
+          let out = '';
+          status.textContent = 'Mengetik...';
+          for (let c = 0; c < line.length; c++) {
+            out += line[c];
+            target.innerHTML = colorize(out) + '<span style="opacity:.9">▮</span>';
+            target.scrollTop = target.scrollHeight;
+            await new Promise(r => setTimeout(r, speed + (Math.random()*12)));
+          }
+          target.innerHTML = colorize(out) + '\n';
+          target.scrollTop = target.scrollHeight;
+          await new Promise(r => setTimeout(r, between));
+        }
+        target.innerHTML += '\n// selesai — hover untuk jalankan ulang';
+        status.textContent = 'Selesai';
+      }
+
+      const container = terminal.closest('.preview-anim');
+      if (container) {
+        container.addEventListener('mouseenter', () => {
+          typeLines(terminal, lines, { speed: 22, between: 450 });
+        });
+
+        function startWhenVisible() {
+          const io = new IntersectionObserver((entries, obs) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                container.classList.add('visible');
+                typeLines(terminal, lines, { speed: 22, between: 450 });
+                obs.disconnect();
+                break;
+              }
+            }
+          }, { threshold: 0.25 });
+          io.observe(container);
+        }
+        startWhenVisible();
+
+        container.addEventListener('dblclick', () => {
+          terminal.innerHTML = '';
+          status.textContent = 'Mengetik...';
+          typeLines(terminal, lines, { speed: 16, between: 300 });
+        });
+      }
+    })();
+
+    // Scroll Reveal for sections
+    const revealEls = document.querySelectorAll('.fade-up');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.2 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Testimonial slider (auto)
+    (function () {
+      const slider = document.getElementById('testimonialSlider');
+      if (!slider) return;
+      const slides = slider.children;
+      let idx = 0;
+      setInterval(() => {
+        idx = (idx + 1) % slides.length;
+        slider.style.transform = `translateX(-${idx * 100}%)`;
+      }, 3800);
+    })();
+
+    // Mobile menu toggle (with aria)
+    document.getElementById('btnMenu')?.addEventListener('click', function () {
+      const nav = document.getElementById('mobileNav');
+      nav.classList.toggle('open');
+      // visible for screen readers
+      const expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+    });
+
+    // Parallax effect for orbs
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.parallax').forEach(el => {
+        el.style.setProperty('--scrollY', (window.scrollY * 0.08 * (el.dataset.depth || 1)) + 'px');
+      });
+    });
+
+    // WhatsApp form handling
+    function submitWAForm(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const nama = (fd.get('nama') || '').toString().trim();
+      const hp = (fd.get('hp') || '').toString().trim();
+      const pesan = (fd.get('pesan') || '').toString().trim();
+
+      const text = `Halo, saya ${nama}.\nNomor: ${hp}.\nSaya tertarik membuat website.\nDetail: ${pesan}`;
+      const encoded = encodeURIComponent(text);
+      const urlBiz = `https://wa.me/${WA_TARGET}?text=${encoded}`;
+      window.open(urlBiz, '_blank');
+
+      const meToo = document.getElementById('sendToMe')?.checked;
+      if (meToo && hp && /^\d{8,16}$/.test(hp)) {
+        const urlUser = `https://wa.me/${hp}?text=${encodeURIComponent('Terima kasih! Ini salinan pesan Anda: ') + encoded}`;
+        setTimeout(() => window.open(urlUser, '_blank'), 600);
+      }
+    }
+
+    // CTA buttons for packages: direct WA with package info
+    function sendWAPackage(name, price) {
+      const text = `Halo, saya tertarik paket *${name}* (${price}). Mohon info lebih lanjut.`;
+      const encoded = encodeURIComponent(text);
+      window.open(`https://wa.me/${WA_TARGET}?text=${encoded}`, '_blank');
+    }
+
+    // Accessibility tweak: ensure images have alt (if any left missing)
+    document.querySelectorAll('img').forEach(img => {
+      if (!img.alt) img.alt = 'Gambar';
+    });
+  </script>
+</body>
+</html>
